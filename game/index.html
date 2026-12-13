@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternmere — a dusk fishing game</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #101c2a; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+  #stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; }
+  canvas { width: 100%; height: 100%; display: block; border-radius: 6px; cursor: crosshair; }
+  .bar { position: absolute; display: flex; gap: 8px; z-index: 5; }
+  #topbtns { top: 1.6%; right: 1.2%; }
+  #pickbar { left: 1.2%; bottom: 2%; flex-wrap: nowrap; }
+  #pickbar button { font-size: 13.5px; padding: 6px 11px; white-space: nowrap; }
+  button { font: 700 15px system-ui, sans-serif; color: #eaf4fc; background: rgba(16,28,42,.82);
+           border: 2px solid rgba(255,217,140,.55); border-radius: 999px; padding: 7px 15px; cursor: pointer; }
+  button:hover { background: rgba(52,74,98,.92); }
+  button.active { background: #8a5a1e; color: #ffe9b0; border-color: #ffd98c; }
+  #help { position: absolute; left: 1.2%; bottom: 10%; z-index: 4; color: #eaf4fc;
+          background: rgba(16,28,42,.72); border: 1.5px solid rgba(255,217,140,.4); border-radius: 12px;
+          padding: 8px 12px; font-size: 13px; max-width: 35%; line-height: 1.5; pointer-events: none; }
+  #help b { color: #ffd98c; }
+  #panel { position: absolute; top: 10.5%; right: 1.2%; width: 27.5%; max-height: 88%; z-index: 6;
+           background: rgba(15,27,41,.94); border: 2px solid rgba(255,217,140,.7); border-radius: 16px;
+           color: #eaf4fc; padding: 14px 16px; overflow-y: auto; display: none;
+           box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+  #panel.open { display: block; }
+  #panel h2 { font-size: 21px; color: #ffd98c; margin-bottom: 2px; }
+  #panel .worth { font-size: 15px; color: #ffe27a; font-weight: 800; margin-bottom: 10px; }
+  #panel .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  #panel .tabs button { flex: 1; }
+  .logrow { display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px;
+            background: rgba(255,255,255,.06); border-radius: 9px; margin-bottom: 6px; font-size: 15px; }
+  .logrow .rare { color: #d9a8ff; font-weight: 800; }
+  .logrow .legendary { color: #ffd24a; font-weight: 800; }
+  .shoprow { padding: 8px 10px; background: rgba(255,255,255,.06); border-radius: 11px; margin-bottom: 7px; }
+  .shoprow .name { font-size: 16px; font-weight: 800; }
+  .shoprow .lvl { color: #cfe8ff; font-size: 14px; }
+  .shoprow .fx { color: #9fd8a8; font-size: 14px; margin: 2px 0 7px; }
+  .shoprow button { width: 100%; }
+  .shoprow button:disabled { opacity: .45; cursor: default; }
+  .pips { letter-spacing: 3px; color: #ffd98c; }
+  #paused { position: absolute; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center;
+            background: rgba(10,18,32,.55); color: #ffe9b0; font-size: 52px; font-weight: 900; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div class="bar" id="topbtns">
+    <button id="btn-log" type="button">📖 Log (L)</button>
+    <button id="btn-shop" type="button">🛒 Shop</button>
+    <button id="btn-help" type="button">? Help (H)</button>
+    <button id="btn-mute" type="button">🔊 (M)</button>
+    <button id="btn-pause" type="button">⏸ (P)</button>
+  </div>
+  <div id="help">
+    <b>Hold</b> mouse / Space, <b>release</b> to cast · spots <b>1–3</b><br>
+    Bait <b>Q</b> worm · <b>W</b> corn · <b>E</b> lure · strike on <b>!</b><br>
+    Reel: <b>hold</b> to gain, <b>release</b> on surges · <b>L</b> log · <b>R</b> day
+  </div>
+  <div class="bar" id="pickbar"></div>
+  <div id="panel"></div>
+  <div id="paused">⏸ Paused — press P</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
